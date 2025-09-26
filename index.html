@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Salt Lake City Lawn Care Services | Wasatch Front</title>
+  <meta name="description" content="Professional lawn care across the Wasatch Front. 7 years of experience. Trusted by many homeowners. Call (801) 441-4429." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f5fff6;--brand:#22c55e;--brand-dark:#16a34a;--ink:#0f172a;--muted:#475569;--card:#ffffff;--ring:rgba(34,197,94,.35)
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(1200px 600px at 10% -10%, #eaffef 0%, transparent 60%),radial-gradient(1200px 600px at 110% 10%, #ecfeff 0%, transparent 60%),var(--bg);color:var(--ink)}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1180px;margin:0 auto;padding:0 20px}
+    .btn{display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 1.15rem;border-radius:14px;font-weight:700;letter-spacing:.2px;border:2px solid transparent;transition:.2s;cursor:pointer}
+    .btn-primary{background:linear-gradient(180deg,#34d399,#22c55e);color:#052e16;box-shadow:0 8px 30px rgba(34,197,94,.35)}
+    .btn-primary:hover{transform:translateY(-1px);box-shadow:0 12px 38px rgba(34,197,94,.45)}
+    .btn-outline{background:transparent;border-color:#94a3b8;color:var(--ink)}
+    .btn-outline:hover{border-color:var(--brand);color:#065f46}
+    header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.7);backdrop-filter:blur(10px);border-bottom:1px solid rgba(15,23,42,.06)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:.7rem;font-weight:900}
+    .brand .mark{height:36px;width:36px;border-radius:10px;background:conic-gradient(from 0deg,#22c55e,#16a34a,#22c55e);display:grid;place-items:center;color:white;box-shadow:0 6px 18px rgba(34,197,94,.4)}
+    .brand span{font-size:1.02rem}
+    .nav-actions{display:flex;align-items:center;gap:.6rem}
+
+    /* HERO */
+    .hero{position:relative;overflow:hidden}
+    .hero .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:64px 0}
+    .badge{display:inline-flex;align-items:center;gap:.5rem;background:#ecfdf5;border:1px solid #bbf7d0;color:#065f46;padding:.35rem .6rem;border-radius:999px;font-weight:700;font-size:.88rem}
+    .title{font-size:clamp(32px,6vw,54px);line-height:1.05;margin:.4rem 0 1rem;font-weight:900;letter-spacing:-.02em}
+    .title b{color:#16a34a}
+    .lead{color:var(--muted);font-size:1.05rem}
+    .cta{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+    .hero-card{position:relative;background:var(--card);border:1px solid rgba(15,23,42,.06);padding:14px;border-radius:18px;box-shadow:0 20px 60px rgba(4,120,87,.15)}
+    .trust{position:absolute;right:-10px;bottom:-14px;background:white;border:1px solid rgba(15,23,42,.06);padding:10px 14px;border-radius:14px;display:flex;align-items:center;gap:.6rem;box-shadow:0 12px 40px rgba(2,132,199,.18)}
+    .trust .star{height:34px;width:34px;border-radius:10px;background:#dcfce7;display:grid;place-items:center;color:#065f46;font-weight:900}
+
+    .hero-figure{aspect-ratio:16/11;border-radius:22px;overflow:hidden}
+    .hero-figure img{width:100%;height:100%;object-fit:cover;filter:saturate(1.05) contrast(1.02)}
+
+    /* SERVICES */
+    section{padding:64px 0}
+    .section-title{font-weight:900;font-size:clamp(26px,3.5vw,36px);margin-bottom:18px}
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--card);border:1px solid rgba(15,23,42,.06);border-radius:16px;padding:18px;box-shadow:0 10px 30px rgba(2,6,23,.06)}
+    .icon{height:42px;width:42px;border-radius:12px;background:#dcfce7;display:grid;place-items:center;font-weight:900;color:#065f46}
+    .card h3{margin:.6rem 0 .2rem}
+    .muted{color:var(--muted)}
+
+    /* REVIEWS */
+    .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .review{background:#fff;border:1px solid rgba(15,23,42,.06);border-radius:16px;padding:18px;box-shadow:0 12px 36px rgba(2,6,23,.06)}
+    .review .who{display:flex;align-items:center;gap:.6rem;font-weight:800}
+
+    /* AREAS + HOURS */
+    .info-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:24px}
+    .chip{display:inline-block;background:#ecfeff;border:1px solid #bae6fd;color:#075985;padding:.35rem .6rem;border-radius:999px;margin:.2rem;font-weight:700}
+    .hours{background:#fff;border:1px solid rgba(15,23,42,.06);border-radius:16px;padding:18px}
+    .hours table{width:100%;border-collapse:collapse}
+    .hours td{padding:8px 4px;border-bottom:1px dashed rgba(15,23,42,.08)}
+    .open{color:#166534;font-weight:800}
+
+    /* FORM */
+    .contact{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+    .form{background:#fff;border:1px solid rgba(15,23,42,.06);border-radius:16px;padding:18px;box-shadow:0 12px 40px rgba(2,6,23,.06)}
+    label{display:block;font-weight:700;margin-top:10px;font-size:.95rem}
+    input,textarea{width:100%;padding:12px 14px;border:1.5px solid #cbd5e1;border-radius:12px;margin-top:6px;font:inherit;outline:none;transition:border-color .15s, box-shadow .15s;background:#fff}
+    input:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0 0 4px var(--ring)}
+    .hint{font-size:.85rem;color:var(--muted)}
+    .success,.error{display:none;margin-top:10px;padding:10px;border-radius:10px;font-weight:700}
+    .success{background:#dcfce7;color:#065f46}
+    .error{background:#fee2e2;color:#7f1d1d}
+
+    /* FOOTER */
+    footer{padding:36px 0;border-top:1px solid rgba(15,23,42,.06);color:#334155}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero .grid{grid-template-columns:1fr;gap:28px}
+      .services,.reviews,.contact{grid-template-columns:1fr}
+      .info-grid{grid-template-columns:1fr}
+    }
+
+    /* scroll reveal */
+    [data-reveal]{opacity:0;transform:translateY(12px);transition:.6s ease;}
+    [data-reveal].visible{opacity:1;transform:none}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <div class="mark">🌱</div>
+        <span>Salt Lake City Lawn Care</span>
+      </a>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="#services">View Services</a>
+        <a class="btn btn-primary" href="tel:+18014414429">Call (801) 441-4429</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="hero">
+    <div class="container grid">
+      <div>
+        <div class="badge" data-reveal>✓ 7 Years of Experience</div>
+        <h1 class="title" data-reveal style="transition-delay:.05s">Professional Lawn Care Services in <b>Salt Lake City</b></h1>
+        <p class="lead" data-reveal style="transition-delay:.1s">Trusted by many homeowners across the Wasatch Front. We provide reliable, professional lawn care services to keep your property looking its absolute best year‑round.</p>
+        <div class="cta" data-reveal style="transition-delay:.15s">
+          <a class="btn btn-primary" href="tel:+18014414429">📞 Call (801) 441‑4429</a>
+          <a class="btn btn-outline" href="#contact">Get a Free Quote</a>
+        </div>
+      </div>
+      <div class="hero-card" data-reveal style="transition-delay:.2s">
+        <div class="hero-figure">
+          <img src="https://images.unsplash.com/photo-1600320254374-c7e9b5d4b2d4?q=80&w=1600&auto=format&fit=crop" alt="Mowing a green lawn in Salt Lake City"/>
+        </div>
+        <div class="trust">
+          <div class="star">★</div>
+          <div>
+            <div style="font-weight:900">Trusted by Many</div>
+            <div class="muted" style="font-size:.86rem">Homeowners</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <section id="services">
+    <div class="container">
+      <h2 class="section-title" data-reveal>Our Lawn Care Services</h2>
+      <p class="muted" data-reveal style="max-width:720px">From weekly mowing to seasonal clean‑ups, our team delivers precision and care. We bring our services to you anywhere along the Wasatch Front — not just SLC.</p>
+      <div class="services" style="margin-top:18px">
+        <div class="card" data-reveal>
+          <div class="icon">✂️</div>
+          <h3>Mowing & Edging</h3>
+          <p class="muted">Crisp lines, proper height, and tidy walkways every visit.</p>
+        </div>
+        <div class="card" data-reveal style="transition-delay:.05s">
+          <div class="icon">🌿</div>
+          <h3>Weed Control</h3>
+          <p class="muted">Beds and borders cleared so your plants can thrive.</p>
+        </div>
+        <div class="card" data-reveal style="transition-delay:.1s">
+          <div class="icon">🍂</div>
+          <h3>Seasonal Clean‑Ups</h3>
+          <p class="muted">Spring prep & fall leaf removal to keep things spotless.</p>
+        </div>
+        <div class="card" data-reveal style="transition-delay:.15s">
+          <div class="icon">💧</div>
+          <h3>Basic Irrigation Checks</h3>
+          <p class="muted">Quick tune‑ups so coverage stays consistent.</p>
+        </div>
+        <div class="card" data-reveal style="transition-delay:.2s">
+          <div class="icon">🧹</div>
+          <h3>Bed Grooming</h3>
+          <p class="muted">Mulch refresh, edging, and debris removal.</p>
+        </div>
+        <div class="card" data-reveal style="transition-delay:.25s">
+          <div class="icon">🌳</div>
+          <h3>Hedge Trimming</h3>
+          <p class="muted">Neat shrubs & hedges to elevate curb appeal.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews" style="background:linear-gradient(180deg,#f0fdf4,transparent)">
+    <div class="container">
+      <h2 class="section-title" data-reveal>Reviews from Local Homeowners</h2>
+      <div class="reviews">
+        <blockquote class="review" data-reveal>
+          <p>“Salt Lake City Lawn Care Services did a good job clearing out the weeds in my garden and flower beds this past week. I did not want to mess with them, but these guys got the job done really fast. It was totally worth the small cost!”</p>
+          <div class="who">— Derick Turner</div>
+        </blockquote>
+        <blockquote class="review" data-reveal style="transition-delay:.05s">
+          <p>“This team has been doing lawn care for my house for 2 years. It always is perfect and they mow to my desired height and edged with proficiency. Today they did the fall leaves clean up, there is not a single leaf to be seen. Flowerbeds are ready for the winter. Fabulous customer service and great communication from the team.”</p>
+          <div class="who">— Jami Minard</div>
+        </blockquote>
+        <blockquote class="review" data-reveal style="transition-delay:.1s">
+          <p>“Great people. I mean really great people. They do a hard job working in the heat but they are always smiling.”</p>
+          <div class="who">— Tiffany Sorenson</div>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section id="areas-hours">
+    <div class="container info-grid">
+      <div>
+        <h2 class="section-title" data-reveal>Serving the Wasatch Front</h2>
+        <p class="muted" data-reveal>We’re based in SLC and happily travel throughout the Wasatch Front: from Ogden to Provo and across the valley communities.</p>
+        <div data-reveal style="margin-top:8px">
+          <span class="chip">Salt Lake City</span>
+          <span class="chip">Bountiful</span>
+          <span class="chip">Ogden</span>
+          <span class="chip">Layton</span>
+          <span class="chip">Draper</span>
+          <span class="chip">Lehi</span>
+          <span class="chip">American Fork</span>
+          <span class="chip">Orem</span>
+          <span class="chip">Provo</span>
+        </div>
+      </div>
+      <div class="hours" data-reveal>
+        <h3 style="margin-top:0">Business Hours</h3>
+        <table>
+          <tr><td>Mon – Sat</td><td class="open">7:00 AM – 7:00 PM</td></tr>
+          <tr><td>Sunday</td><td>Closed</td></tr>
+        </table>
+        <p class="muted" style="margin:8px 0 0">Call or request a free quote and we’ll get back to you quickly.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="background:linear-gradient(180deg,transparent,#f0fdf4)">
+    <div class="container contact">
+      <div class="form" data-reveal>
+        <h2 class="section-title" style="margin:0">Request a Free Quote</h2>
+        <p class="muted">Leave your info and we’ll text or call you back ASAP.</p>
+        <!--
+          Email delivery uses FormSubmit which forwards form posts to email without a backend.
+          It will send the submission to shustashton@gmail.com.
+        -->
+        <form id="quoteForm" action="https://formsubmit.co/shustashton@gmail.com" method="POST">
+          <!-- FormSubmit options -->
+          <input type="hidden" name="_subject" value="New Quote Request - Salt Lake City Lawn Care" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_autoresponse" value="Thanks for reaching out to Salt Lake City Lawn Care Services! We received your request and will follow up shortly." />
+
+          <label>Full Name
+            <input name="name" type="text" placeholder="Your name" required>
+          </label>
+          <label>Phone Number
+            <input name="phone" type="tel" placeholder="(801) 555‑1234" required>
+          </label>
+          <label>Email (optional)
+            <input name="email" type="email" placeholder="you@example.com">
+          </label>
+          <label>Service Address (city is fine)
+            <input name="city" type="text" placeholder="e.g., Murray, UT" required>
+          </label>
+          <label>What do you need?
+            <textarea name="message" rows="5" placeholder="Tell us about mowing, edging, weeds, leaf clean‑up, etc." required></textarea>
+          </label>
+          <div class="hint">By submitting, you agree to be contacted about your request.</div>
+          <div style="display:flex;gap:10px;align-items:center;margin-top:12px">
+            <button class="btn btn-primary" type="submit">Get My Quote</button>
+            <a class="btn btn-outline" href="mailto:shustashton@gmail.com?subject=Quote%20Request%20-%20Salt%20Lake%20City%20Lawn%20Care">Email Instead</a>
+          </div>
+          <div id="formMsg" class="success">Thanks! Your request was sent. We’ll reach out shortly.</div>
+          <div id="formErr" class="error">Sorry, something went wrong. Please try again or call us.</div>
+        </form>
+      </div>
+      <div data-reveal>
+        <div class="card">
+          <h3 style="margin-top:0">Contact</h3>
+          <p><strong>Phone:</strong> <a href="tel:+18014414429">(801) 441‑4429</a></p>
+          <p><strong>Email:</strong> <a href="mailto:shustashton@gmail.com">shustashton@gmail.com</a></p>
+          <hr style="border:none;border-top:1px solid rgba(15,23,42,.08)">
+          <p class="muted">Prefer texting? Send us a quick message with your address and services needed — we’ll take it from there.</p>
+          <div style="margin-top:8px"><a class="btn btn-outline" href="#reviews">Read Reviews</a></div>
+        </div>
+        <div class="card" style="margin-top:18px">
+          <h3 style="margin-top:0">Why Choose Us</h3>
+          <ul style="margin:0 0 0 18px;line-height:1.8">
+            <li>7 years of hands‑on experience</li>
+            <li>Trusted by many homeowners</li>
+            <li>Serving the entire Wasatch Front</li>
+            <li>Up‑front communication & reliable schedules</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">
+      <div>© <span id="yr"></span> Salt Lake City Lawn Care Services</div>
+      <div>Mon–Sat 7AM–7PM • Sun Closed · Serving the Wasatch Front</div>
+    </div>
+  </footer>
+
+  <script>
+    // Year
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // Simple scroll-reveal
+    const els=[...document.querySelectorAll('[data-reveal]')];
+    const io=new IntersectionObserver((entries)=>{
+      for(const e of entries){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}
+    },{threshold:.12});
+    els.forEach(el=>io.observe(el));
+
+    // Graceful form UX: show success instantly; FormSubmit will email delivery.
+    const form=document.getElementById('quoteForm');
+    const ok=document.getElementById('formMsg');
+    const err=document.getElementById('formErr');
+    form.addEventListener('submit',()=>{
+      ok.style.display='block';
+      setTimeout(()=>{ok.style.display='none'},6000);
+    });
+  </script>
+</body>
+</html>
